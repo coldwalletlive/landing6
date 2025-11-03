@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiBank Group - بوابة الاستثمار الذكية</title>
+    <style>
+        :root {
+            --primary-blue: #002e5d;
+            --secondary-blue: #0056b3;
+            --accent-gold: #d4af37;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        /* تصميم الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--light-text);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-left: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-gold);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 46, 93, 0.8), rgba(0, 86, 179, 0.8)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-text);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.8rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #c19d2e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* قسم الميزات */
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+            font-size: 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        /* قسم النموذج */
+        .form-section {
+            background-color: white;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 4rem;
+        }
+        
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .form-info {
+            padding: 1rem;
+        }
+        
+        .form-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .form-info ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .form-info ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .form-info ul li:before {
+            content: "✓";
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        
+        .registration-form {
+            background-color: var(--light-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.2);
+        }
+        
+        .phone-group {
+            display: flex;
+        }
+        
+        .phone-code {
+            width: 30%;
+            margin-left: 0.5rem;
+        }
+        
+        .phone-number {
+            flex: 1;
+        }
+        
+        .verification-code {
+            display: flex;
+        }
+        
+        .verification-input {
+            flex: 1;
+            margin-left: 0.5rem;
+        }
+        
+        .send-code-btn {
+            background-color: var(--secondary-blue);
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .send-code-btn:hover {
+            background-color: var(--primary-blue);
+        }
+        
+        .experience-slider {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .deposit-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .deposit-option {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .deposit-option:hover {
+            border-color: var(--secondary-blue);
+        }
+        
+        .deposit-option.selected {
+            background-color: var(--secondary-blue);
+            color: white;
+            border-color: var(--secondary-blue);
+        }
+        
+        .custom-amount {
+            margin-top: 0.5rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            border: none;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .submit-btn:hover {
+            background-color: #c19d2e;
+        }
+        
+        /* قسم التحقق */
+        .verification-section {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background-color: #e8f5e9;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+        
+        .verification-icon {
+            font-size: 4rem;
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+            padding: 3rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .deposit-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <!-- الحل 1: استخدام رابط بديل للشعار -->
+                <img src="https://multibankgroup.com/wp-content/themes/multibank/images/logo.png" alt="MultiBank Group Logo" class="logo-img" onerror="this.onerror=null; this.style.display='none'; document.querySelector('.logo-text').style.marginRight='0';">
+                
+                <!-- الحل 2: تضمين الشعار كصورة base64 (مضمن في الكود) -->
+                <!--
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMjAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDAyRTVEIi8+Cjx0ZXh0IHg9IjEwIiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSI+TXVsdGlCYW5rIEdyb3VwPC90ZXh0Pgo8L3N2Zz4K" alt="MultiBank Group Logo" class="logo-img">
+                -->
+                
+                <!-- الحل 3: استخدام نص بديل إذا لم تظهر الصورة -->
+                <h1 class="logo-text">MultiBank Group</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">الخدمات</a></li>
+                    <li><a href="#">التداول</a></li>
+                    <li><a href="#">الدعم</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>استثمر بثقة مع MultiBank Group</h2>
+            <p>انضم إلى أحد أكبر مجموعات الوساطة المالية في العالم وابدأ رحلتك الاستثمارية مع منصة تداول متطورة وخدمة عملاء متميزة على مدار الساعة</p>
+            <button class="cta-button" id="startRegistration">ابدأ الآن</button>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features">
+        <h2 class="section-title">لماذا تختار MultiBank Group؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>تنظيم عالمي</h3>
+                <p>نخضع لرقابة هيئات تنظيمية رائدة في 11 ولاية قضائية حول العالم، مما يضمن أموالك في أيدٍ أمينة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>حماية متقدمة</h3>
+                <p>نوفر حماية للرصاسل السلبي وتأمين على الودائع يصل إلى 5 ملايين يورو لكل عميل.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>منصات تداول متطورة</h3>
+                <p>تداول بأحدث المنصات بما في ذلك MetaTrader وMultiBank Plus مع أدوات تحليل متقدمة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💱</div>
+                <h3>أكثر من 20,000 أداة تداول</h3>
+                <p>تداول الفوركس، السلع، المؤشرات، الأسهم، والعملات الرقمية من منصة واحدة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>دعم متعدد اللغات</h3>
+                <p>فريق دعم متاح على مدار الساعة طوال أيام الأسبوع بلغات متعددة بما فيها العربية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>تنفيذ فائق السرعة</h3>
+                <p>تنفيذ أوامر فائق السرعة يصل إلى 0.01 ثانية مع هوامش تنافسية وسبريد منخفض.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النموذج -->
+    <section class="form-section" id="registrationForm">
+        <h2 class="section-title">انضم إلينا اليوم</h2>
+        <div class="form-container">
+            <div class="form-info">
+                <h3>ابدأ رحلتك الاستثمارية في 3 خطوات بسيطة</h3>
+                <ul>
+                    <li>املأ نموذج التسجيل</li>
+                    <li>قم بتأكيد حسابك</li>
+                    <li>ابدأ التداول واستثمر بمبلغ يبدأ من 50 دولار</li>
+                </ul>
+                <p>بعد إكمال التسجيل، سيتصل بك أحد مستشارينا الماليين لتوجيهك خلال خطواتك الأولى في عالم التداول والاستثمار.</p>
+            </div>
+            <div class="registration-form">
+                <form id="multiBankForm">
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthDate">تاريخ الميلاد</label>
+                        <input type="date" id="birthDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <div class="phone-group">
+                            <select id="countryCode" class="form-control phone-code">
+                                <option value="+966">+966 (السعودية)</option>
+                                <option value="+971">+971 (الإمارات)</option>
+                                <option value="+965">+965 (الكويت)</option>
+                                <option value="+974">+974 (قطر)</option>
+                                <option value="+973">+973 (البحرين)</option>
+                                <option value="+968">+968 (عمان)</option>
+                                <option value="+20">+20 (مصر)</option>
+                                <option value="+962">+962 (الأردن)</option>
+                            </select>
+                            <input type="tel" id="phone" class="form-control phone-number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="verificationCode">كود التحقق</label>
+                        <div class="verification-code">
+                            <input type="text" id="verificationCode" class="form-control verification-input" placeholder="أدخل الكود المرسل إليك">
+                            <button type="button" class="send-code-btn" id="sendCodeBtn">إرسال الكود</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">خبرتك في التداول</label>
+                        <input type="range" id="experience" class="experience-slider" min="0" max="4" value="0">
+                        <div class="slider-labels">
+                            <span>مبتدئ</span>
+                            <span>قليل الخبرة</span>
+                            <span>متوسط</span>
+                            <span>خبير</span>
+                            <span>محترف</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>المبلغ المراد إيداعه (بالدولار الأمريكي)</label>
+                        <div class="deposit-options">
+                            <div class="deposit-option" data-value="500">500$</div>
+                            <div class="deposit-option" data-value="1000">1,000$</div>
+                            <div class="deposit-option" data-value="5000">5,000$</div>
+                            <div class="deposit-option" data-value="10000">10,000$</div>
+                            <div class="deposit-option" data-value="25000">25,000$</div>
+                            <div class="deposit-option" data-value="custom">مخصص</div>
+                        </div>
+                        <input type="number" id="customAmount" class="form-control custom-amount" placeholder="المبلغ المخصص" style="display: none;">
+                        <input type="hidden" id="selectedDeposit" value="">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">إرسال الطلب</button>
+                </form>
+                
+                <div class="verification-section" id="verificationSuccess">
+                    <div class="verification-icon">✓</div>
+                    <h3>تم إرسال طلبك بنجاح!</h3>
+                    <p>سيتصل بك أحد مستشارينا خلال 24 ساعة لتأكيد حسابك ومساعدتك في بدء رحلتك الاستثمارية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>عن MultiBank Group</h4>
+                <ul>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">فريق الإدارة</a></li>
+                    <li><a href="#">الشهادات والجوائز</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>الخدمات</h4>
+                <ul>
+                    <li><a href="#">تداول الفوركس</a></li>
+                    <li><a href="#">تداول السلع</a></li>
+                    <li><a href="#">تداول المؤشرات</a></li>
+                    <li><a href="#">تداول الأسهم</a></li>
+                    <li><a href="#">تداول العملات الرقمية</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الدعم الفني</a></li>
+                    <li><a href="#">فتح حساب</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>القوانين والسياسات</h4>
+                <ul>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الإفصاح عن المخاطر</a></li>
+                    <li><a href="#">مكافحة غسل الأموال</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 MultiBank Group. جميع الحقوق محفوظة.</p>
+            <p>يخضع استخدام هذا الموقع لشروط وأحكام MultiBank Group.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // التمرير للنموذج عند النقر على زر "ابدأ الآن"
+            document.getElementById('startRegistration').addEventListener('click', function() {
+                document.getElementById('registrationForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // إدارة خيارات الإيداع
+            const depositOptions = document.querySelectorAll('.deposit-option');
+            const customAmountInput = document.getElementById('customAmount');
+            const selectedDepositInput = document.getElementById('selectedDeposit');
+            
+            depositOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // إزالة التحديد من جميع الخيارات
+                    depositOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // تحديد الخيار الحالي
+                    this.classList.add('selected');
+                    
+                    const value = this.getAttribute('data-value');
+                    
+                    if (value === 'custom') {
+                        customAmountInput.style.display = 'block';
+                        selectedDepositInput.value = '';
+                    } else {
+                        customAmountInput.style.display = 'none';
+                        selectedDepositInput.value = value;
+                    }
+                });
+            });
+            
+            // إرسال كود التحقق
+            document.getElementById('sendCodeBtn').addEventListener('click', function() {
+                const phone = document.getElementById('phone').value;
+                const countryCode = document.getElementById('countryCode').value;
+                
+                if (!phone) {
+                    alert('يرجى إدخال رقم الهاتف أولاً');
+                    return;
+                }
+                
+                // محاكاة إرسال الكود
+                this.textContent = 'جاري الإرسال...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.textContent = 'إعادة الإرسال';
+                    this.disabled = false;
+                    alert('تم إرسال كود التحقق إلى رقم الهاتف: ' + countryCode + phone);
+                }, 2000);
+            });
+            
+            // إرسال النموذج
+            document.getElementById('multiBankForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedDeposit = selectedDepositInput.value || customAmountInput.value;
+                
+                if (!selectedDeposit) {
+                    alert('يرجى تحديد المبلغ المراد إيداعه');
+                    return;
+                }
+                
+                // محاكاة إرسال النموذج
+                document.getElementById('verificationSuccess').style.display = 'block';
+                this.reset();
+                
+                // إعادة تعيين خيارات الإيداع
+                depositOptions.forEach(opt => opt.classList.remove('selected'));
+                customAmountInput.style.display = 'none';
+                
+                // التمرير إلى قسم النجاح
+                setTimeout(() => {
+                    document.getElementById('verificationSuccess').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            });
+            
+            // التحقق من تحميل الشعار وإظهار نص بديل إذا لزم الأمر
+            const logoImg = document.querySelector('.logo-img');
+            if (logoImg) {
+                logoImg.onerror = function() {
+                    this.style.display = 'none';
+                    document.querySelector('.logo-text').style.marginRight = '0';
+                };
+            }
+        });
+    </script>
+</body>
+</html>
